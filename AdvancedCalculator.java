@@ -1,46 +1,58 @@
-//Calculator that calculates factorial, exponents and checks if a number is prime
 public class AdvancedCalculator {
 
-    // Calculates the power of a number
+    // ---------------- POWER ----------------
     public double power(double base, int exponent) {
-        if (exponent < 0) {
-            return 1 / Math.pow(base, -exponent);
+
+        // FIX: prevent invalid case (0 raised to negative exponent)
+        if (base == 0 && exponent < 0) {
+            throw new IllegalArgumentException("0 cannot have negative exponent");
         }
-        // Return a double, represents base raised to the exponent
+
         return Math.pow(base, exponent);
     }
 
-    // Calculates the square root of a number
-    public double squareRoot(double number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("Cannot calculate square root of a negative number");
+    // ---------------- SQUARE ROOT ----------------
+    public double squareRoot(double n) {
+
+        // FIX: prevent square root of negative number
+        if (n < 0) {
+            throw new IllegalArgumentException("Cannot take square root of negative number");
         }
-        return Math.sqrt(number);
+
+        return Math.sqrt(n);
     }
 
-    // Checks if a number is prime
-    public boolean isPrime(int number) {
-        if (number <= 1) {
+    // ---------------- IS PRIME ----------------
+    public boolean isPrime(int n) {
+
+        // FIX: handle numbers less than or equal to 1
+        if (n <= 1) {
             return false;
         }
-        for (int i = 2; i < Math.sqrt(number); i++) {
-            if (number % i == 0) {
+
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
                 return false;
             }
         }
+
         return true;
     }
 
-    // Calculates factorial of a number
-    public int factorial(int number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("Factorial is undefined for negative numbers");
+    // ---------------- FACTORIAL ----------------
+    public long factorial(int n) {
+
+        // FIX: prevent negative factorial
+        if (n < 0) {
+            throw new IllegalArgumentException("Negative factorial not allowed");
         }
-        int result = 1;
-        // Iteratively calculates factorial in an ascending fashion
-        for (int i = 1; i <= number; i++) {
+
+        long result = 1;
+
+        for (int i = 1; i <= n; i++) {
             result *= i;
         }
+
         return result;
     }
 }
